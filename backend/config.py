@@ -43,6 +43,10 @@ class Config:
     # OpenAI Model Configuration
     OPENAI_SCRIPT_MODEL = os.getenv("OPENAI_SCRIPT_MODEL", "gpt-4o")
     
+    # Default categories for news article selection when no specific category is provided.
+    # Used by the pipeline for random category selection and as CLI defaults.
+    DEFAULT_CATEGORIES = ["Technology", "Science", "Business", "World News", "Politics"]
+    
     @classmethod
     def validate(cls):
         """Validate that required environment variables are set"""

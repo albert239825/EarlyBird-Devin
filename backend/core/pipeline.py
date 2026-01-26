@@ -5,6 +5,7 @@ from backend.agents.scraper import NewsScraperAgent
 from backend.agents.researcher import DeepResearchAgent
 from backend.agents.openai_script_writer import OpenAIScriptWriter
 from backend.audio.generator import PodcastAudioGenerator
+from backend.config import Config
 from backend.models.article import SimpleArticle
 from backend.core.state_manager import PodcastState
 from backend.utils.logging_config import get_logger
@@ -183,7 +184,7 @@ class PodcastPipeline:
             List of SimpleArticle objects
         """
         articles: List[SimpleArticle] = []
-        default_categories = ["Technology", "Science", "Business", "World News", "Politics"]
+        default_categories = Config.DEFAULT_CATEGORIES
         
         logger.info(f"Fetching {num_articles} articles from Perplexity...")
 

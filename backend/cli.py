@@ -26,7 +26,7 @@ def generate_podcast():
     result = service.generate_podcast(
         podcast_dir=podcast_dir,
         num_articles=3,
-        categories=["Technology", None, "Squash (Sport)"] 
+        categories=Config.DEFAULT_CATEGORIES[:3]
     )
     
     print(f"\n✓ Podcast generation complete!")
@@ -80,7 +80,7 @@ def generate_script(podcast_id: str = None, num_articles: int = None, categories
     result = service.generate_script_assets(
         podcast_dir=podcast_dir,
         num_articles=num_articles,
-        categories=categories or ["Technology", None, "Squash (Sport)"],
+        categories=categories or Config.DEFAULT_CATEGORIES[:num_articles],
     )
     
     print(f"\n✓ Script generation complete!")
