@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 
+import logging
 import os
 import re
 import sys
@@ -8,6 +9,8 @@ from pydub import AudioSegment
 from elevenlabs import VoiceSettings
 from elevenlabs.client import ElevenLabs
 from backend.config import Config
+
+logger = logging.getLogger(__name__)
 
 
 class PodcastAudioGenerator:
@@ -54,6 +57,8 @@ class PodcastAudioGenerator:
         os.makedirs(os.path.dirname(output_path), exist_ok=True)
         
         speaker = (speaker or "host").lower()
+        if speaker not in self.SPEAKER_VOICES:
+            logger.warning(f"Unknown speaker '{speaker}', falling back to host voice")
         voice_id = self.SPEAKER_VOICES.get(speaker, self.SPEAKER_VOICES["host"])
         
         response = self.client.text_to_speech.convert(
@@ -123,6 +128,8 @@ class PodcastAudioGenerator:
                 for j in range(i, min(i+2, len(parts))):
                     speaker, number, text = parts[j]
                     speaker = speaker.lower()  # Convert to lowercase
+                    if speaker not in self.SPEAKER_VOICES:
+                        logger.warning(f"Unknown speaker '{speaker}', falling back to host voice")
                     voice_id = self.SPEAKER_VOICES.get(speaker, self.SPEAKER_VOICES["host"])
                     mp3_path = self.text_to_speech_file(text, voice_id)
                     interaction_clips.append(mp3_path)
